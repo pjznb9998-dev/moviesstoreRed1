@@ -1,0 +1,47 @@
+{% load static %}
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Petitions</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+</head>
+<body class="container py-4">
+
+  <div class="d-flex justify-content-between align-items-center mb-3">
+    <h1 class="h3">Petitions</h1>
+    <div>
+      {% if user.is_authenticated %}
+        <a class="btn btn-primary" href="{% url 'movies:petition_create' %}">New Petition</a>
+      {% else %}
+        <a class="btn btn-outline-primary" href="{% url 'login' %}?next={% url 'movies:petition_create' %}">Log in to create</a>
+      {% endif %}
+    </div>
+  </div>
+
+  <a class="btn btn-outline-secondary mb-3" href="{% url 'home.index' %}">← Back to Home</a>
+
+  <table class="table table-striped align-middle">
+    <thead>
+      <tr>
+        <th>Movie Title</th>
+        <th>Requested By</th>
+        <th>Yes Votes</th>
+        <th></th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for p in petitions %}
+        <tr>
+          <td>{{ p.movie_title }}</td>
+          <td>{{ p.created_by.username }}</td>
+          <td>{{ p.yes_count }}</td>
+          <td><a class="btn btn-sm btn-outline-dark" href="{% url 'movies:petition_detail' p.pk %}">Open</a></td>
+        </tr>
+      {% empty %}
+        <tr><td colspan="4" class="text-muted">No petitions yet.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</body>
+</html>
